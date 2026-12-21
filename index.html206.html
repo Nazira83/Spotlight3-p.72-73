@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 • Pages 72–73 • Past Simple (10 Games)</title>
+<style>
+  :root {
+    --bg1: #2b3a4a;
+    --bg2: #3d5a6c;
+    --primary: #2f5d62;
+    --secondary: #5e8b7e;
+    --accent: #3a7ca5;
+    --amber: #d9822b;
+    --sage: #4a7c59;
+    --terracotta: #c85a32;
+    --gold: #d4a359;
+    --dark: #24313c;
+    --card: #faf8f5;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #2b3a4a 0%, #3c5468 48%, #486866 100%);
+    min-height: 100vh;
+    color: var(--dark);
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  header {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 18px 24px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.24);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    border: 3px solid var(--gold);
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    color: #24475a;
+  }
+  .title-block p {
+    margin: 4px 0 0;
+    font-size: 0.95rem;
+    color: #546675;
+    font-weight: 600;
+  }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .star-badge {
+    background: linear-gradient(135deg, #e8c574 0%, #d99b52 100%);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #3b2609;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.18); filter: brightness(1.05); }
+  .btn:active { transform: translateY(0); }
+  .btn-music { background: #3a7ca5; color: #fff; }
+  .btn-music.off { background: #7f8c8d; }
+  .btn-cheat { background: #4a7c59; color: #fff; }
+  .btn-gift { background: #d9822b; color: #fff; }
+  .btn-cert { background: #2f5d62; color: #fff; }
+  .btn-save { background: #37474f; color: #fff; }
+
+  .progress-wrap {
+    width: 100%;
+    background: #e6e2da;
+    height: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+    border: 1px solid #d5cfc4;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4a7c59, #3a7ca5, #d9822b);
+    transition: width 0.4s ease;
+  }
+
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    background: rgba(250, 248, 245, 0.93);
+    border: 3px solid transparent;
+    border-radius: 16px;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--dark);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tab-btn.active {
+    border-color: var(--amber);
+    background: #ffffff;
+    transform: scale(1.02);
+  }
+  .tab-btn.done {
+    background: #e6efe8;
+    border-color: #4a7c59;
+  }
+  .tab-score {
+    background: #ede9e0;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: #3d5a6c;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    min-height: 360px;
+    border: 1px solid #e5dfd5;
+  }
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px dashed #d5cfc4;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .game-header h2 { margin: 0; color: #24475a; font-size: 1.35rem; }
+  .task-box {
+    background: #eef3f6;
+    border-left: 6px solid #3a7ca5;
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .opt-btn {
+    background: #ffffff;
+    border: 2px solid #c9d2d9;
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--dark);
+  }
+  .opt-btn:hover { border-color: #3a7ca5; background: #eef5f9; }
+  .opt-btn.correct { background: #dcece1; border-color: #4a7c59; color: #23472e; }
+  .opt-btn.wrong { background: #f4dfdc; border-color: #c85a32; color: #6e2612; }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .word-chip {
+    background: #3a7ca5;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.14);
+  }
+  .word-chip:disabled { opacity: 0.4; cursor: default; }
+  .sentence-slot {
+    min-height: 54px;
+    border: 2px dashed #5e8b7e;
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: #f1f5f3;
+    margin-bottom: 14px;
+  }
+  .slot-chip {
+    background: #2f5d62;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+  }
+
+  .feedback {
+    margin-top: 16px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    min-height: 28px;
+  }
+  .speak-btn {
+    background: #e8c574;
+    border: none;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #3b2609;
+    margin-left: 8px;
+  }
+
+  /* Modal */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 34, 44, 0.72);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .modal-box {
+    background: var(--card);
+    border-radius: 24px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    position: relative;
+    border: 3px solid var(--gold);
+  }
+  .close-modal {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: #c85a32;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  table.cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    background: #fff;
+  }
+  table.cheat-table th, table.cheat-table td {
+    border: 1px solid #d5cfc4;
+    padding: 10px;
+    text-align: left;
+  }
+  table.cheat-table th { background: #2f5d62; color: #fff; }
+
+  /* Certificate */
+  .cert-frame {
+    border: 8px double #b88b4a;
+    background: linear-gradient(135deg, #fbf9f3 0%, #f3ead8 100%);
+    padding: 28px;
+    border-radius: 18px;
+    text-align: center;
+    position: relative;
+  }
+  .cert-frame h1 { color: #8c6229; font-size: 2rem; margin-bottom: 8px; }
+  .cert-name-input {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 3px solid #b88b4a;
+    background: transparent;
+    padding: 6px 12px;
+    margin: 12px 0;
+    color: #24313c;
+    width: 80%;
+  }
+
+  /* Bonus Magic Piano / Drum */
+  .magic-pad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .magic-pad {
+    padding: 18px 10px;
+    border-radius: 18px;
+    color: #fff;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+    user-select: none;
+    transition: transform 0.1s;
+  }
+  .magic-pad:active { transform: scale(0.95); }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintArea, #certPrintArea * { visibility: visible; }
+    #certPrintArea { position: fixed; inset: 0; width: 100%; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>🚀 Spotlight 3 • Pages 72–73: Past Simple</h1>
+      <p>Grammar Time: How was your weekend? (10 интерактивных игр • до 300 звёзд)</p>
+    </div>
+    <div class="stats-bar">
+      <div class="star-badge">⭐ <span id="totalStars">0</span> / 300</div>
+      <button class="btn btn-music off" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+      <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+      <button class="btn btn-gift" onclick="openModal('giftModal')">🎁 Подарок</button>
+      <button class="btn btn-cert" onclick="openModal('certModal')">🏆 Сертификат</button>
+      <button class="btn btn-save" onclick="downloadSelf()">💾 Скачать HTML</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+  </header>
+
+  <div class="nav-tabs" id="navTabs"></div>
+
+  <div class="card" id="gameContainer"></div>
+</div>
+
+<!-- Шпаргалка -->
+<div class="modal-bg" id="cheatModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('cheatModal')">✕</button>
+    <h2>📖 Шпаргалка на русском: Past Simple (стр. 72–73)</h2>
+    <p><b>Past Simple</b> — это простое прошедшее время. Мы используем его, когда говорим о том, что произошло <b>вчера (yesterday)</b> или <b>на прошлых выходных (last weekend)</b>.</p>
+    <table class="cheat-table">
+      <tr>
+        <th>Тип предложения</th>
+        <th>Формула</th>
+        <th>Пример из учебника</th>
+      </tr>
+      <tr>
+        <td><b>Утверждение (+)</b></td>
+        <td>Подлежащее + глагол + <b>-ed</b></td>
+        <td>I <b>played</b>. (Я играл.)<br>She <b>watched</b> TV. (Она смотрела ТВ.)</td>
+      </tr>
+      <tr>
+        <td><b>Отрицание (-)</b></td>
+        <td>Подлежащее + <b>didn't</b> + глагол (без -ed!)</td>
+        <td>I <b>didn't play</b>. (Я не играл.)<br>He <b>didn't dance</b>. (Он не танцевал.)</td>
+      </tr>
+      <tr>
+        <td><b>Вопрос (?)</b></td>
+        <td><b>Did</b> + подлежащее + глагол (без -ed!)?</td>
+        <td><b>Did</b> you <b>visit</b> Granny? (Ты навещал бабушку?)</td>
+      </tr>
+      <tr>
+        <td><b>Краткие ответы</b></td>
+        <td>Yes, ... <b>did</b>. / No, ... <b>didn't</b>.</td>
+        <td><b>Yes, I did.</b> (Да.) / <b>No, I didn't.</b> (Нет.)</td>
+      </tr>
+    </table>
+    <h3>🔤 Важные правила прибавления -ed:</h3>
+    <ul>
+      <li>Если глагол оканчивается на <b>-e</b>, добавляем только <b>-d</b>: danc<b>e</b> → danc<b>ed</b>.</li>
+      <li>Если глагол оканчивается на <b>согласную + y</b>, меняем <b>y</b> на <b>i</b> + <b>ed</b>: stud<b>y</b> → stud<b>ied</b>.</li>
+      <li>Короткий глагол с одной гласной перед согласной — удваиваем согласную: sto<b>p</b> → sto<b>pped</b>.</li>
+    </ul>
+    <h3>🔊 Как читается окончание -ed:</h3>
+    <ul>
+      <li><b>[t]</b> после глухих согласных: watch<b>ed</b>, jump<b>ed</b>, walk<b>ed</b>, danc<b>ed</b>.</li>
+      <li><b>[d]</b> после звонких согласных и гласных: play<b>ed</b>, listen<b>ed</b>, clean<b>ed</b>.</li>
+      <li><b>[ɪd]</b> после звуков [t] и [d]: visit<b>ed</b>, paint<b>ed</b>, want<b>ed</b>.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Подарок -->
+<div class="modal-bg" id="giftModal">
+  <div class="modal-box" style="text-align:center;">
+    <button class="close-modal" onclick="closeModal('giftModal')">✕</button>
+    <h2>🎁 Сундук с подарком и Музыкальный Пульт!</h2>
+    <p id="giftStatusText">Набери <b>150 звёзд</b>, чтобы открыть главный сюрприз!</p>
+    <div id="giftBoxEmoji" style="font-size:5rem; margin:12px 0;">🔒📦</div>
+    <div id="giftRewardArea" style="display:none;">
+      <div style="background:#f3ead8; padding:16px; border-radius:18px; border:2px dashed #b88b4a; margin-bottom:16px;">
+        <h3>🎉 Поздравляем! Ты открыл сундук!</h3>
+        <p>Твой подарок: <b>Волшебный DJ-пульт глаголов Past Simple</b>! Нажимай на цветные пэды, слушай музыку и повторяй слова в ритме!</p>
+      </div>
+      <div class="magic-pad-grid">
+        <div class="magic-pad" style="background:#3a7ca5;" onclick="playPad(261.63, 'I played football!')">⚽ I played!</div>
+        <div class="magic-pad" style="background:#2f5d62;" onclick="playPad(293.66, 'I watched TV!')">📺 I watched TV!</div>
+        <div class="magic-pad" style="background:#4a7c59;" onclick="playPad(329.63, 'I visited my Granny!')">👵 Visited Granny!</div>
+        <div class="magic-pad" style="background:#5e8b7e;" onclick="playPad(349.23, 'I danced with friends!')">💃 I danced!</div>
+        <div class="magic-pad" style="background:#d9822b;" onclick="playPad(392.00, 'I listened to music!')">🎧 Listened to music!</div>
+        <div class="magic-pad" style="background:#c85a32;" onclick="playPad(440.00, 'Did you play? Yes, I did!')">❓ Yes, I did!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Сертификат -->
+<div class="modal-bg" id="certModal">
+  <div class="modal-box">
+    <button class="close-modal no-print" onclick="closeModal('certModal')">✕</button>
+    <div id="certPrintArea">
+      <div class="cert-frame">
+        <div style="font-size:3rem;">🏆⭐🎓</div>
+        <h1>СЕРТИФИКАТ ЗНАТОКА</h1>
+        <p style="font-size:1.1rem; font-weight:600;">Настоящим подтверждается, что</p>
+        <input type="text" class="cert-name-input" id="studentName" placeholder="Введи своё имя и фамилию...">
+        <p style="font-size:1.05rem;">успешно прошёл(а) интерактивный тренажёр<br><b>Spotlight 3 • Module 4 • Pages 72–73 «Past Simple»</b></p>
+        <p style="font-size:1.3rem; font-weight:800; color:#b3651d;">Результат: <span id="certStars">0</span> из 300 звёзд!</p>
+        <p id="certRank" style="font-weight:700; color:#4a7c59; font-size:1.1rem;"></p>
+        <p style="font-size:0.85rem; color:#666; margin-top:18px;">Дата выдачи: <span id="certDate"></span></p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:16px;" class="no-print">
+      <button class="btn btn-cert" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- Звук и синтезатор (Web Audio API) ---
+let audioCtx = null;
+let musicOn = false;
+let musicTimer = null;
+let stepIdx = 0;
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playTone(freq, dur = 0.25, type = 'triangle', vol = 0.12) {
+  initAudio();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + dur);
+}
+
+function playSfx(ok) {
+  if (ok) {
+    playTone(523.25, 0.14, 'sine', 0.18);
+    setTimeout(() => playTone(659.25, 0.14, 'sine', 0.18), 90);
+    setTimeout(() => playTone(783.99, 0.25, 'sine', 0.2), 180);
+  } else {
+    playTone(220, 0.2, 'sawtooth', 0.12);
+    setTimeout(() => playTone(185, 0.28, 'sawtooth', 0.12), 140);
+  }
+}
+
+const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23, 392.00, 493.88, 523.25, 392.00];
+function toggleMusic() {
+  musicOn = !musicOn;
+  const btn = document.getElementById('musicBtn');
+  if (musicOn) {
+    initAudio();
+    btn.textContent = '🎵 Музыка: ВКЛ';
+    btn.classList.remove('off');
+    musicTimer = setInterval(() => {
+      if (!musicOn) return;
+      playTone(melody[stepIdx % melody.length], 0.28, 'sine', 0.06);
+      stepIdx++;
+    }, 380);
+  } else {
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+    btn.classList.add('off');
+    clearInterval(musicTimer);
+  }
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function playPad(freq, phrase) {
+  playTone(freq, 0.35, 'triangle', 0.22);
+  speak(phrase);
+}
+
+// --- Данные 10 игр (по 30 звёзд каждая = 300 звёзд) ---
+const games = [
+  {
+    id: 0,
+    title: '1. Переводчик выходных',
+    desc: 'Выбери правильный перевод фразы со страниц 72–73.',
+    type: 'quiz',
+    questions: [
+      { q: 'watch TV 📺', speak: 'watch TV', opts: ['смотреть телевизор', 'слушать музыку', 'играть в игры'], a: 0 },
+      { q: 'visit my Granny 👵', speak: 'visit my Granny', opts: ['рисовать картину', 'навещать бабушку', 'танцевать с друзьями'], a: 1 },
+      { q: 'dance with my friends 💃', speak: 'dance with my friends', opts: ['мыть посуду', 'поливать цветы', 'танцевать с друзьями'], a: 2 },
+      { q: 'listen to music 🎧', speak: 'listen to music', opts: ['слушать музыку', 'играть в баскетбол', 'смотреть телевизор'], a: 0 },
+      { q: 'play computer games 🎮', speak: 'play computer games', opts: ['гулять в парке', 'играть в компьютерные игры', 'навещать дедушку'], a: 1 },
+      { q: 'How was your weekend? 🌟', speak: 'How was your weekend?', opts: ['Куда ты идёшь?', 'Как прошли твои выходные?', 'Сколько тебе лет?'], a: 1 }
+    ]
+  },
+  {
+    id: 1,
+    title: '2. Машина времени (+ed)',
+    desc: 'Преврати глагол в прошедшее время Past Simple (будь внимателен к написанию!).',
+    type: 'quiz',
+    questions: [
+      { q: 'play → ?', speak: 'played', opts: ['played', 'plaied', 'playd'], a: 0 },
+      { q: 'dance → ?', speak: 'danced', opts: ['danceed', 'danced', 'dancied'], a: 1 },
+      { q: 'watch → ?', speak: 'watched', opts: ['watchd', 'watcheed', 'watched'], a: 2 },
+      { q: 'visit → ?', speak: 'visited', opts: ['visited', 'visitted', 'visitd'], a: 0 },
+      { q: 'listen → ?', speak: 'listened', opts: ['listenned', 'listened', 'listend'], a: 1 },
+      { q: 'stop → ?', speak: 'stopped', opts: ['stoped', 'stopd', 'stopped'], a: 2 }
+    ]
+  },
+  {
+    id: 2,
+    title: '3. Звуковой тир [t], [d], [ɪd]',
+    desc: 'Как читается окончание -ed в этом слове?',
+    type: 'quiz',
+    questions: [
+      { q: 'watched 📺', speak: 'watched', opts: ['[t]', '[d]', '[ɪd]'], a: 0 },
+      { q: 'played ⚽', speak: 'played', opts: ['[t]', '[d]', '[ɪd]'], a: 1 },
+      { q: 'visited 👵', speak: 'visited', opts: ['[t]', '[d]', '[ɪd]'], a: 2 },
+      { q: 'danced 💃', speak: 'danced', opts: ['[t]', '[d]', '[ɪd]'], a: 0 },
+      { q: 'listened 🎧', speak: 'listened', opts: ['[t]', '[d]', '[ɪd]'], a: 1 },
+      { q: 'painted 🎨', speak: 'painted', opts: ['[t]', '[d]', '[ɪd]'], a: 2 }
+    ]
+  },
+  {
+    id: 3,
+    title: '4. Упрямый Незнайка (didn’t)',
+    desc: 'Сделай отрицание! Помни: после didn’t окончание -ed убегает!',
+    type: 'quiz',
+    questions: [
+      { q: 'I played football. → I ___ football.', speak: "I didn't play football", opts: ["didn't play", "didn't played", "not played"], a: 0 },
+      { q: 'She watched TV. → She ___ TV.', speak: "She didn't watch TV", opts: ["didn't watched", "didn't watch", "not watch"], a: 1 },
+      { q: 'He visited Granny. → He ___ Granny.', speak: "He didn't visit Granny", opts: ["didn't visited", "not visited", "didn't visit"], a: 2 },
+      { q: 'We danced yesterday. → We ___ yesterday.', speak: "We didn't dance yesterday", opts: ["didn't dance", "didn't danced", "not dance"], a: 0 },
+      { q: 'They listened to music. → They ___ to music.', speak: "They didn't listen to music", opts: ["didn't listened", "didn't listen", "not listened"], a: 1 },
+      { q: 'You painted a picture. → You ___ a picture.', speak: "You didn't paint a picture", opts: ["didn't painted", "not painted", "didn't paint"], a: 2 }
+    ]
+  },
+  {
+    id: 4,
+    title: '5. Детектив Did',
+    desc: 'Выбери правильный вопрос и краткий ответ (стр. 73).',
+    type: 'quiz',
+    questions: [
+      { q: '___ you play computer games yesterday?', speak: 'Did you play computer games yesterday?', opts: ['Did', 'Do', 'Was'], a: 0 },
+      { q: 'Did Lulu watch TV? — Yes, she ___.', speak: 'Yes, she did.', opts: ['do', 'did', 'watched'], a: 1 },
+      { q: 'Did Larry visit his Granny? — No, he ___.', speak: "No, he didn't.", opts: ["doesn't", "wasn't", "didn't"], a: 2 },
+      { q: 'Did they ___ with their friends?', speak: 'Did they dance with their friends?', opts: ['dance', 'danced', 'dances'], a: 0 },
+      { q: 'Did you listen to music? — Yes, I ___.', speak: 'Yes, I did.', opts: ['listened', 'did', 'am'], a: 1 },
+      { q: 'Did Maya paint a picture? — No, she ___.', speak: "No, she didn't.", opts: ["don't", "isn't", "didn't"], a: 2 }
+    ]
+  },
+  {
+    id: 5,
+    title: '6. Конструктор фраз',
+    desc: 'Собери английское предложение из слов по порядку!',
+    type: 'builder',
+    questions: [
+      { ru: 'Я смотрел телевизор вчера.', words: ['I', 'watched', 'TV', 'yesterday.'], speak: 'I watched TV yesterday.' },
+      { ru: 'Он не играл в футбол.', words: ['He', "didn't", 'play', 'football.'], speak: "He didn't play football." },
+      { ru: 'Ты навещал свою бабушку?', words: ['Did', 'you', 'visit', 'your', 'Granny?'], speak: 'Did you visit your Granny?' },
+      { ru: 'Она танцевала с друзьями.', words: ['She', 'danced', 'with', 'friends.'], speak: 'She danced with friends.' },
+      { ru: 'Мы не слушали музыку.', words: ['We', "didn't", 'listen', 'to', 'music.'], speak: "We didn't listen to music." },
+      { ru: 'Да, я играл.', words: ['Yes,', 'I', 'did.'], speak: 'Yes, I did.' }
+    ]
+  },
+  {
+    id: 6,
+    title: '7. Охотник за ошибками',
+    desc: 'Найди грамматически ПРАВИЛЬНОЕ предложение без ловушек!',
+    type: 'quiz',
+    questions: [
+      { q: 'Какое предложение написано верно?', speak: "I didn't watch TV.", opts: ["I didn't watch TV.", "I didn't watched TV.", "I not watched TV."], a: 0 },
+      { q: 'Найди верный вопрос:', speak: 'Did you play basketball?', opts: ['Did you played basketball?', 'Did you play basketball?', 'Do you played basketball?'], a: 1 },
+      { q: 'Найди верное утверждение:', speak: 'My sister visited Granny.', opts: ['My sister visit Granny yesterday.', 'My sister visitted Granny.', 'My sister visited Granny.'], a: 2 },
+      { q: 'Найди правильный ответ на «Did he dance?»:', speak: "No, he didn't.", opts: ["No, he didn't.", "No, he didn't danced.", "No, he doesn't."], a: 0 },
+      { q: 'Как правильно сказать «Мы танцевали»?', speak: 'We danced.', opts: ['We danceed.', 'We danced.', 'We dancied.'], a: 1 },
+      { q: 'Какое предложение верное?', speak: 'They listened to music.', opts: ['They listend to music.', 'They didn’t listened to music.', 'They listened to music.'], a: 2 }
+    ]
+  },
+  {
+    id: 7,
+    title: '8. Аудио-угадайка 🔊',
+    desc: 'Нажми «Послушать» и выбери фразу, которую произнёс диктор!',
+    type: 'audio',
+    questions: [
+      { speak: 'I visited my Granny yesterday.', opts: ['I visited my Granny yesterday.', 'I watched TV yesterday.', 'I played computer games.'], a: 0 },
+      { speak: "She didn't dance with her friends.", opts: ['She danced with her friends.', "She didn't dance with her friends.", 'Did she dance?'], a: 1 },
+      { speak: 'Did you listen to music?', opts: ['I listened to music.', 'Did you watch TV?', 'Did you listen to music?'], a: 2 },
+      { speak: 'Yes, I did. It was great!', opts: ['Yes, I did. It was great!', "No, I didn't.", 'How was your weekend?'], a: 0 },
+      { speak: "He didn't play basketball.", opts: ['He played basketball.', "He didn't play basketball.", 'Did he play basketball?'], a: 1 },
+      { speak: 'We painted a nice picture.', opts: ['We washed the dishes.', 'We watered the plants.', 'We painted a nice picture.'], a: 2 }
+    ]
+  },
+  {
+    id: 8,
+    title: '9. Дневник Лулу и Ларри 📖',
+    desc: 'Прочитай мини-историю о выходных и ответь на вопросы!',
+    type: 'quiz',
+    story: '📖 <b>Рассказ:</b> On Saturday Lulu <b>visited</b> her Granny. She <b>helped</b> Granny and <b>watered</b> the plants. She <b>didn’t watch</b> TV. On Sunday Larry <b>played</b> basketball with his friends and <b>listened</b> to music.',
+    questions: [
+      { q: 'Who did Lulu visit on Saturday?', speak: 'She visited her Granny.', opts: ['Her Granny', 'Her teacher', 'Her uncle'], a: 0 },
+      { q: 'Did Lulu watch TV on Saturday?', speak: "No, she didn't.", opts: ['Yes, she did.', "No, she didn't.", 'Yes, she watched.'], a: 1 },
+      { q: 'What did Lulu water?', speak: 'The plants.', opts: ['The dog', 'The car', 'The plants'], a: 2 },
+      { q: 'What game did Larry play on Sunday?', speak: 'Basketball.', opts: ['Basketball', 'Computer games', 'Tennis'], a: 0 },
+      { q: 'Did Larry listen to music?', speak: 'Yes, he did.', opts: ["No, he didn't.", 'Yes, he did.', 'No, he listened.'], a: 1 },
+      { q: 'Who played with friends?', speak: 'Larry.', opts: ['Granny', 'Lulu', 'Larry'], a: 2 }
+    ]
+  },
+  {
+    id: 9,
+    title: '10. Супер-блиц Чемпиона 🏆',
+    desc: 'Финальное испытание по всей теме Past Simple (стр. 72–73)!',
+    type: 'quiz',
+    questions: [
+      { q: 'How ___ your weekend? — It was great!', speak: 'How was your weekend?', opts: ['was', 'were', 'did'], a: 0 },
+      { q: 'I ___ to music last night.', speak: 'I listened to music last night.', opts: ['listen', 'listened', 'listens'], a: 1 },
+      { q: '___ Tom watch TV yesterday?', speak: 'Did Tom watch TV yesterday?', opts: ['Do', 'Was', 'Did'], a: 2 },
+      { q: 'My brother ___ play computer games.', speak: "My brother didn't play computer games.", opts: ["didn't", "didn't played", "not"], a: 0 },
+      { q: 'Did you visit Granny? — No, I ___.', speak: "No, I didn't.", opts: ['did', "didn't", "wasn't"], a: 1 },
+      { q: 'Мы танцевали вчера = We ___ yesterday.', speak: 'We danced yesterday.', opts: ['dance', 'dancied', 'danced'], a: 2 }
+    ]
+  }
+];
+
+// Состояние прогресса
+let scores = new Array(games.length).fill(0);
+let currentGame = 0;
+let qIdx = 0;
+let answered = false;
+let builtWords = [];
+
+function getTotalStars() {
+  return scores.reduce((a, b) => a + b, 0);
+}
+
+function updateUI() {
+  const total = getTotalStars();
+  document.getElementById('totalStars').textContent = total;
+  document.getElementById('progressBar').style.width = Math.min(100, (total / 300) * 100) + '%';
+
+  // Обновление вкладок
+  const nav = document.getElementById('navTabs');
+  nav.innerHTML = '';
+  games.forEach((g, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (idx === currentGame ? ' active' : '') + (scores[idx] === 30 ? ' done' : '');
+    btn.innerHTML = `<span>${g.title}</span><span class="tab-score">⭐ ${scores[idx]}/30</span>`;
+    btn.onclick = () => { currentGame = idx; qIdx = 0; answered = false; builtWords = []; renderGame(); };
+    nav.appendChild(btn);
+  });
+
+  // Проверка подарка (от 150 звёзд)
+  if (total >= 150) {
+    document.getElementById('giftStatusText').innerHTML = 'Ура! Ты набрал <b>' + total + ' звёзд</b>! Сундук открыт!';
+    document.getElementById('giftBoxEmoji').textContent = '🎉🎁✨';
+    document.getElementById('giftRewardArea').style.display = 'block';
+  }
+
+  // Сертификат
+  document.getElementById('certStars').textContent = total;
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+  let rank = 'Начинающий путешественник во времени 🌱';
+  if (total >= 270) rank = 'Гранд-мастер Past Simple! Блестящий результат! 👑';
+  else if (total >= 200) rank = 'Отличник английской грамматики! 🌟';
+  else if (total >= 100) rank = 'Уверенный знаток прошедшего времени! 🚀';
+  document.getElementById('certRank').textContent = rank;
+}
+
+function renderGame() {
+  updateUI();
+  const g = games[currentGame];
+  const container = document.getElementById('gameContainer');
+
+  if (qIdx >= g.questions.length) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:30px 10px;">
+        <div style="font-size:4rem;">🌟🎉🌟</div>
+        <h2>Игра «${g.title}» пройдена!</h2>
+        <p style="font-size:1.2rem;">Твой результат в этой игре: <b>${scores[currentGame]} из 30 звёзд</b></p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
+          <button class="btn btn-cheat" onclick="qIdx=0; answered=false; builtWords=[]; renderGame();">🔄 Пройти ещё раз</button>
+          ${currentGame < games.length - 1 ? `<button class="btn btn-gift" onclick="currentGame++; qIdx=0; answered=false; builtWords=[]; renderGame();">➡️ Следующая игра</button>` : `<button class="btn btn-cert" onclick="openModal('certModal')">🏆 Открыть сертификат</button>`}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const item = g.questions[qIdx];
+  let html = `
+    <div class="game-header">
+      <h2>${g.title}</h2>
+      <span style="font-weight:700; color:#546675;">Вопрос ${qIdx + 1} из ${g.questions.length}</span>
+    </div>
+    <p style="margin-top:0; color:#444;">${g.desc}</p>
+  `;
+
+  if (g.story) {
+    html += `<div style="background:#f3ead8; border:2px solid #d4a359; padding:12px 16px; border-radius:14px; margin-bottom:14px; font-size:1.05rem;">${g.story}</div>`;
+  }
+
+  if (g.type === 'quiz') {
+    html += `
+      <div class="task-box">
+        <b>${item.q}</b>
+        <button class="speak-btn" onclick="speak('${item.speak.replace(/'/g, "\'")}')">🔊 Озвучить</button>
+      </div>
+      <div class="options-grid">
+        ${item.opts.map((opt, i) => `<button class="opt-btn" id="opt_${i}" onclick="checkQuiz(${i})">${opt}</button>`).join('')}
+      </div>
+    `;
+  } else if (g.type === 'audio') {
+    html += `
+      <div class="task-box" style="text-align:center;">
+        <button class="btn btn-cert" style="font-size:1.15rem;" onclick="speak('${item.speak.replace(/'/g, "\'")}')">🔊 Нажми и послушай фразу</button>
+      </div>
+      <div class="options-grid">
+        ${item.opts.map((opt, i) => `<button class="opt-btn" id="opt_${i}" onclick="checkQuiz(${i})">${opt}</button>`).join('')}
+      </div>
+    `;
+    setTimeout(() => speak(item.speak), 250);
+  } else if (g.type === 'builder') {
+    const shuffled = [...item.words].sort(() => Math.random() - 0.5);
+    if (!window._curShuffled || window._curQ !== `${currentGame}_${qIdx}`) {
+      window._curShuffled = shuffled;
+      window._curQ = `${currentGame}_${qIdx}`;
+      builtWords = [];
+    }
+    html += `
+      <div class="task-box">
+        Переведи: <b>«${item.ru}»</b>
+        <button class="speak-btn" onclick="speak('${item.speak.replace(/'/g, "\'")}')">🔊 Подсказка</button>
+      </div>
+      <div class="sentence-slot" id="slotArea">
+        ${builtWords.map((w, idx) => `<button class="slot-chip" onclick="removeWord(${idx})">${w.text}</button>`).join('')}
+      </div>
+      <div class="word-bank">
+        ${window._curShuffled.map((w, idx) => {
+          const used = builtWords.some(b => b.origIdx === idx);
+          return `<button class="word-chip" ${used ? 'disabled' : ''} onclick="addWord(${idx}, '${w.replace(/'/g, "\'")}')">${w}</button>`;
+        }).join('')}
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-cheat" onclick="checkBuilder()">✅ Проверить предложение</button>
+        <button class="btn" style="background:#e6e2da; color:#24313c;" onclick="builtWords=[]; renderGame();">🧹 Очистить</button>
+      </div>
+    `;
+  }
+
+  html += `<div class="feedback" id="feedbackBox"></div>`;
+  container.innerHTML = html;
+}
+
+function addStar() {
+  if (scores[currentGame] < 30) {
+    scores[currentGame] = Math.min(30, scores[currentGame] + 5);
+  }
+  updateUI();
+}
+
+function checkQuiz(idx) {
+  if (answered) return;
+  answered = true;
+  const g = games[currentGame];
+  const item = g.questions[qIdx];
+  const fb = document.getElementById('feedbackBox');
+
+  if (idx === item.a) {
+    document.getElementById('opt_' + idx).classList.add('correct');
+    playSfx(true);
+    speak(item.speak);
+    addStar();
+    fb.style.color = '#23472e';
+    fb.innerHTML = '⭐ Отлично! +5 звёзд!';
+  } else {
+    document.getElementById('opt_' + idx).classList.add('wrong');
+    document.getElementById('opt_' + item.a).classList.add('correct');
+    playSfx(false);
+    fb.style.color = '#6e2612';
+    fb.innerHTML = '❌ Ой, правильный ответ выделен зелёным!';
+  }
+
+  setTimeout(() => {
+    qIdx++;
+    answered = false;
+    renderGame();
+  }, 1450);
+}
+
+function addWord(origIdx, text) {
+  if (answered) return;
+  builtWords.push({ origIdx, text });
+  playTone(440, 0.1, 'sine', 0.1);
+  renderGame();
+}
+
+function removeWord(slotIdx) {
+  if (answered) return;
+  builtWords.splice(slotIdx, 1);
+  renderGame();
+}
+
+function checkBuilder() {
+  if (answered) return;
+  const g = games[currentGame];
+  const item = g.questions[qIdx];
+  const userStr = builtWords.map(w => w.text).join(' ');
+  const targetStr = item.words.join(' ');
+  const fb = document.getElementById('feedbackBox');
+
+  if (userStr === targetStr) {
+    answered = true;
+    playSfx(true);
+    speak(item.speak);
+    addStar();
+    fb.style.color = '#23472e';
+    fb.innerHTML = '⭐ Супер! Предложение собрано верно! +5 звёзд!';
+    setTimeout(() => {
+      qIdx++;
+      answered = false;
+      builtWords = [];
+      renderGame();
+    }, 1500);
+  } else {
+    playSfx(false);
+    fb.style.color = '#6e2612';
+    fb.innerHTML = '❌ Пока не совсем так. Попробуй переставить слова!';
+  }
+}
+
+function openModal(id) {
+  updateUI();
+  document.getElementById(id).style.display = 'flex';
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function downloadSelf() {
+  const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spotlight3_pp72_73_past_simple_10_games-v3.html';
+  a.click();
+}
+
+renderGame();
+</script>
+</body>
+</html>
